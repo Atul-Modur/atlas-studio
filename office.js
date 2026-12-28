@@ -2,6 +2,7 @@ import { T, INK, canvas, person, dog, cat } from './sprites.js';
 import { W, H, block, things, live, DESK, SPOTS, RACK, ROOMS, seat, base, wallArt, light } from './scene.js';
 const $ = q => document.querySelector(q), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = () => innerWidth <= 820;
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k === 'class' ? e.className = v : k in e ? e[k] = v : e.setAttribute(k, v); e.append(...kids.flat(Infinity).filter(k => k != null && k !== false)); return e; };
+const FRESH = 'https://raw.githubusercontent.com/Atul-Modur/atlas-studio/gh-pages/data.json';     // renewed every 30 minutes; the copy beside the page is the spare
 const PUB = document.documentElement.dataset.public === '1';     // the public copy reads one plain file and has fewer pages
 const rnd = (a, b) => a + Math.random() * (b - a);
 const LOOK = {
@@ -157,7 +158,7 @@ function intro() {
   const n = s => state.workers.filter(w => w.state === s).length, w = n('working'), q = n('waiting'), e = n('error'); I.replaceChildren(el('b', {}, 'Atlas'), ` is ${PUB ? 'an AI' : 'your'} video studio. ${w ? `${w} of ${state.workers.length} workers ${PUB ? (w === 1 ? 'was' : 'were') : w === 1 ? 'is' : 'are'} busy ${PUB ? `at the last update, ${since(state.ts)}` : 'right now'}` : PUB ? `Everyone was resting at the last update, ${since(state.ts)}` : 'Everyone is resting right now'}${q && !PUB ? `, and ${q} ${q === 1 ? 'is' : 'are'} waiting for a turn` : ''}.`, ...(e ? [' ', el('span', { class: 'bad' }, `${e} ${e === 1 ? 'has' : 'have'} a problem.`)] : []));
 }
 async function poll() {
-  try { const r = await fetch(PUB ? 'data.json' : 'api/state', { signal: AbortSignal.timeout(8000) }), d = await r.json(), s = PUB ? d['api/state'] : d; if (PUB) bag = d; if (!r.ok || !s.workers) throw new Error(s.error || r.status); state = s; stale = false; const st = {};
+  try { const far = PUB && location.hostname.endsWith('.vercel.app') && await fetch(FRESH, { signal: AbortSignal.timeout(8000) }).catch(() => null), r = far?.ok ? far : await fetch(PUB ? 'data.json' : 'api/state', { signal: AbortSignal.timeout(8000) }), d = await r.json(), s = PUB ? d['api/state'] : d; if (PUB) bag = d; if (!r.ok || !s.workers) throw new Error(s.error || r.status); state = s; stale = false; const st = {};
     for (const w of s.workers) if (LOOK[w.id]) { crew[w.id] ??= Object.assign(new Worker(w), { data: w }); crew[w.id].data = w; st[w.id] = live.screen[w.id] = w.state === 'working'; }
     const [hour, minute] = new Date().toLocaleTimeString('en-GB', { timeZone: 'America/New_York' }).split(':').map(Number); Object.assign(live, { hour, minute, cpu: s.nodes[0]?.hardware?.cpu || 0, nodes: Object.fromEntries(s.nodes.map(n => [n.id, n])), views: s.videos.map(v => v.views).filter(v => v != null), onair: !!(st.pixel || st.stamp), busy: { set: st.pixel, pixel: st.pixel, rankings: st.hawk || st.iris } });
     $('#banner').hidden = s.source !== 'simulated'; $('#banner').textContent = 'Simulated data. Nothing here is real: Atlas is not connected.'; tree(); paint(); strip(); if (focus.who) work();

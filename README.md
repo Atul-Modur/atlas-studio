@@ -16,7 +16,7 @@ A pixel-art office where every character is a real AI worker in a small video st
 | Check the facts, write, animate, review | Claude agents |
 | Post at noon and 6 PM, New York time | A small Python program |
 
-This page is a snapshot in plain HTML, CSS and JavaScript, with no framework and no build step. `data.json` holds everything it shows. It has no connection to the private studio.
+The page is plain HTML, CSS and JavaScript, with no framework and no build step. `data.json` holds everything it shows; the studio renews it every 30 minutes on the `gh-pages` branch. Visitors never connect to the private studio.
 
 ## Run it
 ```
