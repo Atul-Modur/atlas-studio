@@ -10,7 +10,7 @@ const LOOK = {
   scout: { skin: '#f3cfae', hair: '#7a4a9c', style: 'long', shirt: '#ffc94a' }, analyst: { skin: '#8a5638', hair: '#2c2530', style: 'curly', shirt: '#4fae9b', glasses: 1 }, radar: { skin: '#f0c39b', hair: '#3c5c92', style: 'spike', shirt: '#e2604f' },
   digger: { skin: '#d79a6c', hair: '#5a3a28', style: 'cap', hat: '#c79a4b', shirt: '#8c7a4d' }, quill: { skin: '#f6d8bd', hair: '#c9873b', style: 'bun', shirt: '#6f86d6' }, pixel: { skin: '#c98c60', hair: '#2f2a33', style: 'beanie', hat: '#e27aa5', shirt: '#4a4f66' },
   critic: { skin: '#f0c39b', hair: '#8e8a96', style: 'short', shirt: '#3d3a4d', glasses: 1, tie: '#e2604f' }, stamp: { skin: '#a86b45', hair: '#5a2f2a', style: 'pony', shirt: '#c94f45' },
-  mapper: { skin: '#f3cfae', hair: '#3f7a5a', style: 'bun', shirt: '#f1ead9', apron: '#5fae7a' }, hawk: { skin: '#d79a6c', hair: '#c9873b', style: 'spike', shirt: '#7b4fb0' }, iris: { skin: '#8a5638', hair: '#1f2f4d', style: 'long', shirt: '#4fb3d4' }, reel: { skin: '#f0c39b', hair: '#6a6570', style: 'beanie', hat: '#8a8794', shirt: '#8a8794' },
+  mapper: { skin: '#f3cfae', hair: '#3f7a5a', style: 'bun', shirt: '#f1ead9', apron: '#5fae7a' }, hawk: { skin: '#d79a6c', hair: '#c9873b', style: 'spike', shirt: '#7b4fb0' }, iris: { skin: '#8a5638', hair: '#1f2f4d', style: 'long', shirt: '#4fb3d4' }, echo: { skin: '#f6d8bd', hair: '#2c2530', style: 'curly', shirt: '#ffc94a' }, reel: { skin: '#f0c39b', hair: '#6a6570', style: 'beanie', hat: '#8a8794', shirt: '#8a8794' },
 };
 
 // ---------- people move by the shortest free path ----------
