@@ -2,6 +2,8 @@
 
 A pixel-art office where every character is a real AI worker in a small video studio. The studio finds strange true stories about everyday things, checks them, writes them, draws them as cartoons and posts them to YouTube.
 
+**See it live: use the website link in the About box of this repository.**
+
 ![The studio](screenshot.png)
 
 ## What you can do
