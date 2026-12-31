@@ -16,7 +16,7 @@ export const DESK = { scout: [2, 5, 'down'], analyst: [7, 5, 'down'], radar: [12
 export const seat = id => { const [x, y, f] = DESK[id]; return f === 'down' ? { x: x * T + 24, y: y * T + 4, tx: x + 1, ty: y - 1 } : { x: x * T + 24, y: (y + 2) * T + 14, tx: x + 1, ty: y + 2 }; };
 export const SPOTS = [[24, 14, 'down'], [26, 14, 'down'], [28, 14, 'down'], [25, 18, 'up'], [28, 19, 'up'], [23, 22, 'down'], [30, 21, 'down'], [26, 24, 'down'], [12, 27, 'up'], [16, 27, 'up'], [9, 24, 'side'], [18, 15, 'down'], [6, 18, 'down'], [41, 11, 'down'], [46, 11, 'down'], [36, 25, 'up'], [42, 25, 'up'], [25, 29, 'up'], [14, 24, 'down'], [20, 15, 'side']];
 export const RACK = { atlas: 35, apollo: 38, gpu: 41, cloud: 44 };
-export const ROOMS = { oddmatter: [0, 0, 21, 30, 'OddMatter'], office: [21, 0, 12, 11, 'Control room'], lounge: [21, 11, 12, 19, 'Green room'], rankings: [33, 0, 15, 17, 'Rankings'], machines: [33, 17, 15, 13, 'Machine room'] };
+export const ROOMS = { oddmatter: [0, 0, 21, 30, 'OddMatter'], office: [21, 0, 12, 11, 'Control room'], lounge: [21, 11, 12, 19, 'Green room'], rankings: [33, 0, 15, 17, 'RanksForWatching'], machines: [33, 17, 15, 13, 'Machine room'] };
 
 // ---------- floor and walls, painted once ----------
 export const base = canvas(W * T, H * T); {
@@ -53,8 +53,8 @@ export function wallArt(g) {
   // control room: multiview wall and clock
   for (let i = 0; i < 6; i++) { const x = 360 + (i % 3) * 38, y = 4 + (i > 2 ? 12 : 0); px(g, x - 1, y - 1, 37, 12, INK); px(g, x, y, 35, 10, '#0f1720'); if (i === 0) for (let k = 0; k < 11; k++) { const h = Math.max(1, Math.round((live.cpu / 100) * 8 * (.55 + .45 * flick(k, 900)))); px(g, x + 1 + k * 3, y + 9 - h, 2, h, live.cpu > 85 ? RED : '#4fc3a1'); } else if (i === 1) for (let k = 0; k < 30; k++) px(g, x + 2 + k, y + 5 + Math.round(Math.sin(k / 2.4 + now() / 500) * 3), 1, 1, '#ffc94a'); else if (i === 2) letters(g, `${String(live.hour).padStart(2, '0')}:${String(live.minute).padStart(2, '0')}`, x + 3, y + 2, '#fff'); else if (i === 3) { px(g, x + 1, y + 1, 33, 5, '#8fd0ec'); px(g, x + 1, y + 6, 33, 3, '#6cc07a'); px(g, x + 14, y + 3, 6, 4, '#e0a765'); } else if (i === 4) for (let k = 0; k < 4; k++) px(g, x + 2, y + 1 + k * 2, 6 + Math.floor(flick(k, 1500) * 24), 1, k ? '#6f8399' : '#fff'); else for (let k = 0; k < 7; k++) px(g, x + 1 + k * 5, y + 1, 4, 8, ['#fff', '#ffe14a', '#48d5e0', '#4fc36a', '#d64fc0', '#e0342b', '#3a4bd8'][k]); }
   // Rankings: neon and countdown numbers
-  px(g, 548, 5, 60, 19, '#1f1a30'); letters(g, 'Rankings', 554, 11, '#d9c8ff'); lampRow(g, 548, 25, 60, '#b48cff');
-  const hot = calm ? 0 : Math.floor(now() / 700) % 5; for (let i = 0; i < 5; i++) { const x = 634 + i * 25, c = ['#ffc94a', '#ff8a3c', '#ff5470', '#6fd0ff', '#7ff0a0'][4 - i]; px(g, x - 1, 5, 20, 19, INK); px(g, x, 6, 18, 17, i === hot && live.busy.rankings ? c : '#292240'); letters(g, String(5 - i), x + 7, 11, i === hot && live.busy.rankings ? INK : c); }
+  px(g, 536, 5, 106, 19, '#1f1a30'); letters(g, 'RanksForWatching', 541, 11, '#d9c8ff'); lampRow(g, 536, 25, 106, '#b48cff');
+  const hot = calm ? 0 : Math.floor(now() / 700) % 5; for (let i = 0; i < 5; i++) { const x = 652 + i * 22, c = ['#ffc94a', '#ff8a3c', '#ff5470', '#6fd0ff', '#7ff0a0'][4 - i]; px(g, x - 1, 5, 20, 19, INK); px(g, x, 6, 18, 17, i === hot && live.busy.rankings ? c : '#292240'); letters(g, String(5 - i), x + 7, 11, i === hot && live.busy.rankings ? INK : c); }
   // machine room status bar
   px(g, 548, 262, 78, 15, INK); px(g, 549, 263, 76, 13, '#0f1720'); if (document.documentElement.dataset.public) letters(g, 'SERVERS', 553, 266, '#8fa6b8'); else { letters(g, 'CPU', 553, 266, '#8fa6b8'); letters(g, `${live.cpu}%`, 578, 266, live.cpu > 85 ? RED : '#fff'); } for (let i = 0; i < 8; i++) px(g, 638 + i * 15, 266, 10, 2, '#26313a'), px(g, 638 + i * 15, 270, 10, 2, '#26313a');
 }
